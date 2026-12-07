@@ -12,7 +12,7 @@ export default function Experience() {
           eyebrow="Experience"
           title={
             <>
-              Four years, three teams, <span className="font-serif italic text-muted">one direction</span>: deeper into the stack.
+              4.5 years, three teams, <span className="font-serif italic text-muted">one direction</span>: deeper into the stack.
             </>
           }
         />

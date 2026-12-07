@@ -28,14 +28,14 @@ export const person = {
     portfolio: "https://anshdoshi.vercel.app",
   },
   summary:
-    "Full stack developer with 4+ years of experience in TypeScript, React, Next.js, Node.js and PostgreSQL. Currently own identity, access control and candidate search for a four-product dealer SaaS platform serving 1,000+ dealerships: mobile-OTP login, cross-product SSO, role-based permissions, Typesense search over 300K+ profiles and human-reviewed LLM features. Previously owned the React layer for two client platforms and mentored two junior developers.",
-  heroLedeAccent: "4+ years",
+    "Full stack developer with 4.5+ years of experience in TypeScript, React, Next.js, Node.js and PostgreSQL. Currently own identity, access control and candidate search for a four-product dealer SaaS platform serving 1,000+ dealerships: mobile-OTP login, cross-product SSO, role-based permissions, Typesense search over 300K+ profiles and human-reviewed LLM features. Previously owned the React layer for two client platforms and mentored two junior developers.",
+  heroLedeAccent: "4.5+ years",
   heroLede:
     " of experience building full-stack systems — identity, access control, search infrastructure, and AI features shipped with a human in the loop.",
 };
 
 export const stats = [
-  { value: "4+", label: "Years full-stack experience" },
+  { value: "4.5+", label: "Years full-stack experience" },
   { value: "10+", label: "Production systems shipped" },
   { value: "3+", label: "Companies & product teams" },
   { value: "15+", label: "Technologies in production" },
