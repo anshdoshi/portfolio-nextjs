@@ -16,27 +16,54 @@ export default function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden border-t border-line py-24 sm:py-32">
       <div className="grid-backdrop pointer-events-none absolute inset-0 -z-10" aria-hidden />
+      {/* Ambient orbs */}
       <div
-        className="animate-float pointer-events-none absolute -top-32 right-[-5%] -z-10 h-[480px] w-[480px] rounded-full bg-signal/[0.08] blur-[120px]"
+        className="animate-float pointer-events-none absolute -top-32 right-[-5%] -z-10 h-[560px] w-[560px] rounded-full bg-signal/[0.09] blur-[130px]"
         aria-hidden
       />
-      <div className="page-x">
+      <div
+        className="animate-float-alt pointer-events-none absolute bottom-0 left-[-8%] -z-10 h-[400px] w-[400px] rounded-full bg-signal-2/[0.06] blur-[110px]"
+        aria-hidden
+      />
+      <div
+        className="animate-float pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal/[0.04] blur-[100px]"
+        aria-hidden
+      />
+
+      <div className="page-x flex flex-col items-center text-center">
+        {/* Eyebrow */}
         <p data-reveal className="eyebrow flex items-center gap-3">
           <span className="text-signal">07</span>
           <span className="h-px w-8 bg-line-strong" aria-hidden />
           Contact
         </p>
 
-        <h2 id="contact-title" data-reveal style={delay(1)} className="mt-8 max-w-4xl text-display-lg font-medium text-fg">
-          Hiring for identity, search or AI features? <span className="text-accent-gradient font-serif italic">Let’s talk.</span>
+        {/* Headline */}
+        <h2
+          id="contact-title"
+          data-reveal
+          style={delay(1)}
+          className="mt-8 max-w-3xl text-display-lg font-medium text-fg"
+        >
+          Hiring for identity, search or AI features?{" "}
+          <span className="text-accent-gradient font-serif italic">Let&apos;s talk.</span>
         </h2>
 
-        <p data-reveal style={delay(2)} className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+        <p
+          data-reveal
+          style={delay(2)}
+          className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg"
+        >
           Open to full stack and software engineering roles. Based in {person.location} and{" "}
           {person.relocation.toLowerCase()}. The fastest way to reach me is email.
         </p>
 
-        <div data-reveal style={delay(3)} className="mt-10 flex flex-wrap items-center gap-3">
+        {/* CTA Buttons */}
+        <div
+          data-reveal
+          style={delay(3)}
+          className="mt-10 flex flex-wrap items-center justify-center gap-3"
+        >
           <ButtonLink href={`mailto:${person.email}`} icon={<FiArrowUpRight aria-hidden />}>
             Email me
           </ButtonLink>
@@ -46,22 +73,30 @@ export default function Contact() {
           </ButtonLink>
         </div>
 
-        <ul className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-[1.7fr_1.2fr_1fr_1fr_1fr]">
+        {/* Divider */}
+        <div className="glow-divider mt-16 w-full max-w-3xl" aria-hidden />
+
+        {/* Contact channels */}
+        <ul className="mt-8 grid w-full max-w-3xl gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {channels.map((c, i) => {
             const Icon = c.icon;
             return (
-              <li key={c.label} data-reveal style={delay(i, 50)} className="bg-ink sm:last:col-span-2 lg:last:col-span-1">
+              <li key={c.label} data-reveal style={delay(i + 4, 60)}>
                 <a
                   href={c.href}
                   {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : null)}
-                  className="group flex h-full min-h-[88px] items-center justify-between gap-4 p-5 transition-colors duration-300 hover:bg-surface"
+                  className="contact-channel group text-left backdrop-blur-sm"
                 >
-                  <span className="min-w-0">
-                    <span className="eyebrow flex items-center gap-2">
-                      <Icon aria-hidden className="h-3.5 w-3.5" />
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-ink transition-all duration-300 group-hover:border-signal/40 group-hover:bg-signal/10 group-hover:text-signal">
+                    <Icon aria-hidden className="h-4 w-4" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-mono text-[0.65rem] uppercase tracking-[0.18em] text-faint">
                       {c.label}
                     </span>
-                    <span className="mt-2 block truncate text-sm text-fg">{c.value}</span>
+                    <span className="mt-0.5 block truncate text-sm font-medium text-fg">
+                      {c.value}
+                    </span>
                   </span>
                   <FiArrowUpRight
                     aria-hidden

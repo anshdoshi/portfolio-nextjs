@@ -203,7 +203,15 @@ export default function Navbar() {
         </nav>
 
         <div className="absolute inset-x-0 bottom-0 h-px overflow-hidden" aria-hidden>
-          <div ref={progressRef} className="h-full origin-left bg-signal/70" style={{ transform: "scaleX(0)" }} />
+          <div
+            ref={progressRef}
+            className="h-full origin-left"
+            style={{
+              transform: "scaleX(0)",
+              background: "linear-gradient(90deg, rgb(var(--signal)/0.6), rgb(var(--signal)/1) 50%, rgb(var(--signal-2)/0.8))",
+              boxShadow: "0 0 8px 0 rgb(var(--signal)/0.5)",
+            }}
+          />
         </div>
       </header>
 

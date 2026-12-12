@@ -17,8 +17,8 @@
     --fg: 237 236 244;
     --muted: 163 161 181;
     --faint: 114 112 133;
-    --signal: 167 139 250; /* violet — primary accent */
-    --signal-2: 232 121 249; /* fuchsia — only used inside accent gradients */
+    --signal: 245 158 11; /* amber gold — primary accent */
+    --signal-2: 251 191 36; /* amber light — secondary accent */
 
     --nav-h: 4.25rem;
     color-scheme: dark;
@@ -88,13 +88,36 @@
     @apply border-line;
   }
 
-  /* Subtle engineering grid used behind the hero and contact sections */
+  /* Subtle engineering grid used behind sections */
   .grid-backdrop {
     background-image: linear-gradient(rgb(var(--fg) / 0.045) 1px, transparent 1px),
       linear-gradient(90deg, rgb(var(--fg) / 0.045) 1px, transparent 1px);
     background-size: 64px 64px;
     mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black 30%, transparent 80%);
     -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black 30%, transparent 80%);
+  }
+
+  /* 3D perspective grid floor for hero — the vanishing-point grid */
+  .hero-mesh {
+    position: absolute;
+    left: -30%;
+    right: -30%;
+    bottom: 0;
+    height: 55%;
+    pointer-events: none;
+    -webkit-mask-image: radial-gradient(ellipse 55% 90% at 50% 100%, black 10%, transparent 75%);
+    mask-image: radial-gradient(ellipse 55% 90% at 50% 100%, black 10%, transparent 75%);
+  }
+  .hero-mesh::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgb(var(--signal) / 0.14) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--signal) / 0.14) 1px, transparent 1px);
+    background-size: 80px 80px;
+    transform: perspective(900px) rotateX(68deg);
+    transform-origin: 50% 100%;
   }
 
   /* Cursor-follow spotlight; --mx / --my are set by <Spotlight> */
@@ -143,11 +166,49 @@
 
   /* Timeline dot ring pulse */
   @keyframes ring-pulse {
-    0%   { box-shadow: 0 0 0 0   rgb(var(--signal) / 0.55); }
-    70%  { box-shadow: 0 0 0 10px rgb(var(--signal) / 0); }
-    100% { box-shadow: 0 0 0 0   rgb(var(--signal) / 0); }
+    0%   { box-shadow: 0 0 0 0px  rgb(var(--signal) / 0.6), 0 0 8px 0px rgb(var(--signal) / 0.3); }
+    70%  { box-shadow: 0 0 0 10px rgb(var(--signal) / 0), 0 0 12px 4px rgb(var(--signal) / 0); }
+    100% { box-shadow: 0 0 0 0px  rgb(var(--signal) / 0), 0 0 8px 0px rgb(var(--signal) / 0); }
   }
   .ring-pulse { animation: ring-pulse 2.6s ease-out infinite; }
+
+  /* 3D depth lift for cards — 2px lift + directional glow (no tilt per design guidelines) */
+  .depth-card {
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+  }
+  .depth-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 60px -15px rgb(var(--signal) / 0.12), 0 6px 24px -6px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Skill group cards — tech grid style */
+  .skill-card {
+    position: relative;
+    background: rgb(var(--surface) / 0.4);
+    border: 1px solid rgb(var(--fg) / 0.09);
+    border-radius: 1rem;
+    transition: border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+  }
+  .skill-card:hover {
+    background: rgb(var(--surface) / 0.7);
+    border-color: rgb(var(--signal) / 0.28);
+    box-shadow: 0 0 32px -6px rgb(var(--signal) / 0.08), inset 0 0 20px -10px rgb(var(--signal) / 0.06);
+  }
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgb(var(--signal) / 0.4), transparent);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    border-radius: 1rem 1rem 0 0;
+  }
+  .skill-card:hover::before {
+    opacity: 1;
+  }
 
   /* Magnetic button: translate driven by --dx / --dy set from JS */
   [data-magnetic] {
@@ -250,11 +311,13 @@
   .glow-border::after {
     content: "";
     position: absolute;
-    inset: -30px;
+    inset: -40px;
     z-index: -1;
     border-radius: 2rem;
-    background: radial-gradient(60% 50% at 70% 20%, rgb(var(--signal) / 0.2), transparent 70%);
-    filter: blur(20px);
+    background:
+      radial-gradient(55% 45% at 65% 15%, rgb(var(--signal) / 0.28), transparent 65%),
+      radial-gradient(40% 50% at 30% 80%, rgb(var(--signal-2) / 0.12), transparent 70%);
+    filter: blur(24px);
     pointer-events: none;
   }
   @keyframes spin-angle {
@@ -371,14 +434,169 @@
   }
 }
 
+  /* ─── New design system additions ─── */
+
+  /* Animated gradient flowing text */
+  @keyframes gradient-flow {
+    0%   { background-position: 0% center; }
+    50%  { background-position: 200% center; }
+    100% { background-position: 0% center; }
+  }
+  .text-flow {
+    background: linear-gradient(90deg,
+      rgb(var(--signal)) 0%,
+      rgb(var(--signal-2)) 30%,
+      rgb(var(--fg)) 55%,
+      rgb(var(--signal)) 100%
+    );
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradient-flow 5s linear infinite;
+  }
+
+  /* Open-to-work status badge */
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 1rem;
+    border-radius: 9999px;
+    border: 1px solid rgb(var(--signal) / 0.3);
+    background: rgb(var(--signal) / 0.07);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: rgb(var(--signal));
+    transition: border-color 0.3s ease, background 0.3s ease;
+  }
+  .status-badge:hover {
+    border-color: rgb(var(--signal) / 0.5);
+    background: rgb(var(--signal) / 0.12);
+  }
+
+  /* Glowing gradient divider */
+  .glow-divider {
+    height: 1px;
+    background: linear-gradient(90deg,
+      transparent,
+      rgb(var(--signal) / 0.4) 20%,
+      rgb(var(--signal) / 0.65) 50%,
+      rgb(var(--signal) / 0.4) 80%,
+      transparent
+    );
+  }
+
+  /* Stats large number */
+  .stat-value {
+    font-size: clamp(2rem, 1.4rem + 2.5vw, 3.25rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Glass panel — card surface */
+  .glass-panel {
+    background: rgb(var(--surface) / 0.5);
+    border: 1px solid rgb(var(--fg) / 0.09);
+    border-radius: 1.25rem;
+    transition: border-color 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+  }
+  .glass-panel:hover {
+    background: rgb(var(--surface) / 0.7);
+    border-color: rgb(var(--signal) / 0.3);
+    box-shadow: 0 0 40px -12px rgb(var(--signal) / 0.1),
+                0 1px 0 0 rgb(var(--signal) / 0.1) inset;
+  }
+
+  /* Experience timeline card — colored left border */
+  .timeline-card {
+    background: rgb(var(--surface) / 0.35);
+    border: 1px solid rgb(var(--fg) / 0.09);
+    border-left: 2px solid rgb(var(--signal) / 0.35);
+    border-radius: 0 1rem 1rem 0;
+    transition: border-color 0.4s ease, background 0.4s ease,
+                box-shadow 0.4s ease, border-left-color 0.4s ease;
+  }
+  .timeline-card:hover {
+    background: rgb(var(--surface) / 0.6);
+    border-color: rgb(var(--fg) / 0.14);
+    border-left-color: rgb(var(--signal) / 1);
+    box-shadow: 0 0 40px -15px rgb(var(--signal) / 0.1),
+                -6px 0 24px -8px rgb(var(--signal) / 0.12);
+  }
+
+  /* Contact channel card */
+  .contact-channel {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 1rem 1.125rem;
+    border-radius: 0.875rem;
+    border: 1px solid rgb(var(--fg) / 0.09);
+    background: rgb(var(--surface) / 0.3);
+    transition: border-color 0.35s ease, background 0.35s ease,
+                transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.35s ease;
+  }
+  .contact-channel:hover {
+    background: rgb(var(--surface) / 0.6);
+    border-color: rgb(var(--signal) / 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px -8px rgb(var(--signal) / 0.1);
+  }
+
+  /* Credential / small card */
+  .cred-card {
+    background: rgb(var(--surface) / 0.4);
+    border: 1px solid rgb(var(--fg) / 0.09);
+    border-radius: 1rem;
+    transition: border-color 0.4s ease, background 0.4s ease;
+  }
+  .cred-card:hover {
+    background: rgb(var(--surface) / 0.65);
+    border-color: rgb(var(--signal) / 0.25);
+  }
+
+  /* Scan-line sweep — one pass every ~12s */
+  @keyframes scan-once {
+    0%   { transform: translateY(-10%); opacity: 0; }
+    5%   { opacity: 1; }
+    95%  { opacity: 0.6; }
+    100% { transform: translateY(110%); opacity: 0; }
+  }
+  .scan-effect {
+    position: relative;
+    overflow: hidden;
+  }
+  .scan-effect::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgb(var(--signal) / 0.6), transparent);
+    animation: scan-once 12s ease-in-out infinite;
+    animation-delay: 4s;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Stagger-delay helpers used in components */
+  .stagger-1 { animation-delay: 100ms; }
+  .stagger-2 { animation-delay: 200ms; }
+  .stagger-3 { animation-delay: 300ms; }
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
 
-  /* Violet → fuchsia text for the italic accent words */
+  /* Cyan → sky gradient text for accent words */
   .text-accent-gradient {
-    background-image: linear-gradient(100deg, rgb(var(--signal)) 10%, rgb(var(--signal-2)) 90%);
+    background-image: linear-gradient(110deg, rgb(var(--signal)) 0%, rgb(var(--signal-2)) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -387,7 +605,7 @@
 
   /* Signal glow text — used on section index numbers */
   .text-signal-glow {
-    text-shadow: 0 0 12px rgb(var(--signal) / 0.6), 0 0 30px rgb(var(--signal) / 0.2);
+    text-shadow: 0 0 10px rgb(var(--signal) / 0.7), 0 0 24px rgb(var(--signal) / 0.3), 0 0 48px rgb(var(--signal) / 0.1);
   }
 }
 

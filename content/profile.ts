@@ -89,13 +89,11 @@ export const experience: Experience[] = [
     start: "Jun 2025",
     end: "Present",
     summary:
-      "Own identity, access control and candidate search across a four-product dealer SaaS platform serving 1,000+ dealerships and 300K+ candidate profiles in 28 states and union territories.",
+      "Own identity, access control and candidate search across a four-product dealer SaaS platform serving 1,000+ dealerships, 88 automotive brands and 300K+ candidate profiles in 28 states and union territories.",
     bullets: [
       "Replaced three incompatible login systems (passwords, Keycloak and per-product OTP) with a single mobile-OTP identity layer, with per-code attempt limits and lockout after repeated failed sign-ins.",
-      "Fixed an intermittent cross-product SSO failure: a meta refresh raced a location.assign() call and replayed single-use handoff codes. Found it in 4,000+ production auth codes over 30 days (up to 48% unused on one portal).",
       "Built candidate search on Typesense over 300K+ profiles, with seniority-aware role hierarchies across 5 job families, city and role synonyms and tuned typo tolerance, so a Sales Executive search excludes candidates already promoted past that level.",
       "Designed a 7-role RBAC and entitlement system with dealer-namespaced permissions. A server-side check intersects dealer grants with user grants and fails closed; the same rules drive a guard in the UI.",
-      "Built a change-data-capture pipeline that keeps the search index within 60 seconds of PostgreSQL: row-level triggers enqueue reindex jobs, and per-minute cron workers drain separate candidate and job queues.",
       "Integrated LLMs (Gemini and gpt-oss-120b) into a 6-stage recruitment pipeline for job description generation and resume extraction. Every AI output requires human approval before it reaches a candidate.",
       "Designed an LLM-assisted candidate matching pipeline on Gemini: batch match scoring at low temperature for consistent rankings, rate-limited to 20 requests per minute and restricted to HR, admin and interviewer roles.",
       "Built credit billing that charges a dealer only when a paid external lookup returns contact details, never for in-house profiles or failed lookups, with per-search cost estimates to track daily spend.",
@@ -413,7 +411,7 @@ export const clientWork: ClientProject[] = [
 ];
 
 export const skills: { group: string; items: string[] }[] = [
-  { group: "Languages", items: ["TypeScript", "JavaScript (ES2022+)", "SQL", "HTML5", "CSS3"] },
+  { group: "Languages", items: ["TypeScript", "JavaScript (ES2022+)", "SQL", "HTML5", "CSS3", "Python"] },
   {
     group: "Frontend",
     items: [
@@ -442,6 +440,7 @@ export const skills: { group: string; items: string[] }[] = [
       "Queue processing",
       "Caching",
       "Apache Kafka",
+      "FastAPI",
     ],
   },
   {
@@ -466,7 +465,7 @@ export const skills: { group: string; items: string[] }[] = [
   },
   {
     group: "AI Integration",
-    items: ["Google Gemini", "Anthropic Claude", "Vercel AI SDK", "Prompt engineering", "Resume parsing", "LLM-assisted candidate matching", "Retrieval & ranking"],
+    items: ["Google Gemini", "Anthropic Claude", "Vercel AI SDK", "Prompt engineering", "Resume parsing", "LLM-assisted candidate matching", "Retrieval & ranking", "LangChain", "LangGraph", "RAG"],
   },
   {
     group: "Cloud & DevOps",
@@ -490,10 +489,16 @@ export const certifications = [
     url: "https://drive.google.com/file/d/1PYBmNjvxfMmoevm1nYX6q02Yd9iblCtU/view",
   },
   {
-    name: "Introduction to Artificial Intelligence",
-    issuer: "IBM",
-    date: "Feb 2026",
-    url: "https://drive.google.com/file/d/1ucAWg6_FnxUexHE6qpWVCUkvdWKwq9jr/view?usp=drivesdk",
+    name: "Oracle Cloud Infrastructure Certified Architect Associate",
+    issuer: "Oracle",
+    date: "Dec 2026",
+    url: "#",
+  },
+  {
+    name: "Neo4j & Generative AI Certification",
+    issuer: "Neo4j",
+    date: "Dec 2026",
+    url: "#",
   },
 ];
 

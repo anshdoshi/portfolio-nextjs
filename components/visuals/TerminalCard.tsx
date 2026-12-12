@@ -93,8 +93,8 @@ export default function TerminalCard() {
   const endAt = lines[lines.length - 1].outAt + 500;
 
   return (
-    <div data-tilt className="relative">
-      <div className="glow-border shadow-[0_50px_120px_-40px_rgba(0,0,0,0.9)]">
+    <div className="relative">
+      <div className="glow-border shadow-[0_60px_140px_-40px_rgba(0,0,0,0.95)]">
         <div className="relative overflow-hidden rounded-[calc(1.25rem-1px)] bg-surface">
           {/* Title bar */}
           <div className="flex items-center gap-3 border-b border-line bg-raised/60 px-4 py-3">
@@ -110,7 +110,7 @@ export default function TerminalCard() {
           {/* Body */}
           <div className="relative px-4 py-5 font-mono text-[0.8rem] leading-relaxed sm:px-6 sm:py-6 sm:text-[0.85rem]">
             <div
-              className="pointer-events-none absolute inset-0 opacity-60 [background:radial-gradient(120%_80%_at_100%_0%,rgb(var(--signal)/0.07),transparent_60%)]"
+              className="pointer-events-none absolute inset-0 [background:radial-gradient(120%_80%_at_100%_0%,rgb(var(--signal)/0.1),transparent_55%),radial-gradient(80%_60%_at_0%_100%,rgb(var(--signal-2)/0.06),transparent_60%)]"
               aria-hidden
             />
             <ol className="relative space-y-3.5" aria-label={`About ${person.name}`}>

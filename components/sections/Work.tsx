@@ -88,11 +88,11 @@ function CaseStudyArticle({ study }: { study: CaseStudy }) {
             </figcaption>
           </figure>
 
-          <dl data-reveal style={delay(2)} className="grid grid-cols-3 gap-px overflow-hidden rounded-xl border border-line bg-line">
+          <dl data-reveal style={delay(2)} className="grid grid-cols-3 gap-px overflow-hidden rounded-xl border border-signal/20 bg-line">
             {study.outcomes.map((o) => (
-              <div key={o.label} className="flex flex-col bg-ink p-4 sm:p-5">
+              <div key={o.label} className="group flex flex-col bg-ink p-4 transition-colors duration-300 hover:bg-signal/[0.04] sm:p-5">
                 <dt className="order-2 mt-1.5 text-xs leading-snug text-muted">{o.label}</dt>
-                <dd className="order-1 text-lg font-medium tracking-tight text-fg sm:text-2xl">
+                <dd className="order-1 text-lg font-semibold tracking-tight text-signal sm:text-2xl">
                   <CountUp value={o.value} />
                 </dd>
               </div>
@@ -143,10 +143,19 @@ export default function Work() {
           <p data-reveal className="eyebrow">
             Also shipped on the platform
           </p>
-          <ul className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3">
+          <ul className="mt-8 grid gap-4 md:grid-cols-3">
             {platformServices.map((p, i) => (
-              <li key={p.name} data-reveal style={delay(i)} className="spotlight bg-ink p-6 sm:p-7">
-                <h3 className="text-lg font-medium tracking-tight text-fg">{p.name}</h3>
+              <li
+                key={p.name}
+                data-reveal
+                style={delay(i)}
+                className="glass-panel group relative overflow-hidden p-6 transition-all duration-500 hover:border-signal/30 sm:p-7"
+              >
+                <div
+                  className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-signal/0 to-transparent transition-all duration-700 group-hover:via-signal/50"
+                  aria-hidden
+                />
+                <h3 className="text-lg font-semibold tracking-tight text-fg">{p.name}</h3>
                 <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{p.body}</p>
               </li>
             ))}

@@ -34,7 +34,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
       data-reveal
       style={delay(index % 2)}
       className={cn(
-        "spotlight group rounded-2xl border border-line bg-ink/60 p-3 transition-colors duration-500 hover:border-line-strong sm:p-4",
+        "spotlight depth-card group rounded-2xl border border-line bg-ink/60 p-3 hover:border-signal/20 sm:p-4",
         featured && "lg:col-span-2",
       )}
     >

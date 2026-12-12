@@ -4,7 +4,8 @@ import Logo from "@/components/ui/Logo";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line">
+    <footer className="relative border-t border-line">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-signal/30 to-transparent" aria-hidden />
       <div className="page-x flex flex-col gap-10 py-12 md:flex-row md:items-start md:justify-between">
         <div className="flex items-start gap-3">
           <Logo className="h-8 w-8" />
@@ -44,3 +45,4 @@ export default function Footer() {
     </footer>
   );
 }
+

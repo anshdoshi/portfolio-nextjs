@@ -1,6 +1,7 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Interactions from "@/components/ui/Interactions";
+import ScrollToTop from "@/components/ui/ScrollToTop";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -15,6 +16,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <main id="main">{children}</main>
       <Footer />
       <Interactions />
+      <ScrollToTop />
     </div>
   );
 }

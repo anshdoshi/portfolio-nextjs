@@ -1,6 +1,5 @@
 import { experience } from "@/content/profile";
 import { Chip, SectionHeading, delay } from "@/components/ui/primitives";
-import TimelineProgress from "./TimelineProgress";
 
 export default function Experience() {
   return (
@@ -12,57 +11,96 @@ export default function Experience() {
           eyebrow="Experience"
           title={
             <>
-              4.5 years, three teams, <span className="font-serif italic text-muted">one direction</span>: deeper into the stack.
+              4.5 years, three teams,{" "}
+              <span className="font-serif italic text-muted">one direction</span>: deeper into the
+              stack.
             </>
           }
         />
 
-        <div className="relative mt-16 md:ml-[25%] md:pl-2.5">
-          <TimelineProgress />
-          <ol className="space-y-14 sm:space-y-16">
-            {experience.map((job) => (
+        {/* Timeline */}
+        <div className="relative mt-16 md:ml-[25%] md:pl-6">
+          {/* Vertical rail */}
+          <div
+            className="absolute bottom-0 left-0 top-0 w-px bg-gradient-to-b from-signal/60 via-signal/20 to-transparent md:left-2.5"
+            aria-hidden
+          />
+
+          <ol className="space-y-10">
+            {experience.map((job, i) => (
               <li key={job.company} className="relative pl-8 sm:pl-12">
+                {/* Glowing timeline dot */}
                 <span
                   aria-hidden
-                  className="ring-pulse absolute left-0 top-2 h-[9px] w-[9px] -translate-x-1/2 rounded-full border border-signal bg-ink"
+                  className="ring-pulse absolute left-0 top-[1.6rem] h-3 w-3 -translate-x-1/2 rounded-full border-2 border-signal bg-ink md:left-2.5"
                 />
-                <div data-reveal className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-                  <h3 className="text-2xl font-medium tracking-tight text-fg">
-                    {job.role} <span className="text-muted">· {job.company}</span>
-                  </h3>
-                  <p className="shrink-0 font-mono text-xs text-faint">
-                    {job.start} — {job.end}
-                  </p>
-                </div>
-                <p data-reveal style={delay(1)} className="mt-1 text-sm text-faint">
-                  {job.location}
-                </p>
-                <p data-reveal style={delay(1)} className="mt-4 max-w-3xl text-base leading-relaxed text-muted">
-                  {job.summary}
-                </p>
 
-                <details className="group mt-5 max-w-3xl">
-                  <summary className="inline-flex min-h-[40px] cursor-pointer list-none items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-muted transition-colors hover:text-fg [&::-webkit-details-marker]:hidden">
-                    <span className="inline-block transition-transform duration-300 group-open:rotate-45" aria-hidden>
-                      +
+                {/* Job card */}
+                <div
+                  data-reveal
+                  style={delay(i, 80)}
+                  className="timeline-card overflow-hidden p-5 sm:p-7"
+                >
+                  {/* Header row */}
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+                    <div className="min-w-0">
+                      <h3 className="text-xl font-semibold tracking-tight text-fg">
+                        {job.role}
+                      </h3>
+                      <p className="mt-0.5 text-sm text-muted">
+                        {job.company}
+                        <span className="mx-1.5 text-faint" aria-hidden>
+                          ·
+                        </span>
+                        {job.location}
+                      </p>
+                    </div>
+                    <span className="shrink-0 self-start rounded-full border border-signal/25 bg-signal/10 px-3 py-1 font-mono text-[0.7rem] text-signal">
+                      {job.start} — {job.end}
                     </span>
-                    <span className="group-open:hidden">Show {job.bullets.length} more</span>
-                    <span className="hidden group-open:inline">Hide highlights</span>
-                  </summary>
-                  <ul className="mt-4 space-y-3">
-                    {job.bullets.map((b) => (
-                      <li key={b} className="flex gap-3 text-[0.95rem] leading-relaxed text-fg/85">
-                        <span className="mt-[0.7em] h-px w-3 shrink-0 bg-fg/30" aria-hidden />
-                        <span>{b}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
+                  </div>
 
-                <div data-reveal className="mt-6 flex flex-wrap gap-1.5">
-                  {job.stack.map((s) => (
-                    <Chip key={s}>{s}</Chip>
-                  ))}
+                  {/* Summary */}
+                  <p className="mt-4 max-w-3xl text-[0.95rem] leading-relaxed text-muted">
+                    {job.summary}
+                  </p>
+
+                  {/* Expandable detail */}
+                  <details className="group mt-5 max-w-3xl">
+                    <summary className="inline-flex min-h-[40px] cursor-pointer list-none items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-muted transition-colors hover:text-fg [&::-webkit-details-marker]:hidden">
+                      <span
+                        className="inline-block transition-transform duration-300 group-open:rotate-45"
+                        aria-hidden
+                      >
+                        +
+                      </span>
+                      <span className="group-open:hidden">
+                        Show {job.bullets.length} highlights
+                      </span>
+                      <span className="hidden group-open:inline">Hide highlights</span>
+                    </summary>
+                    <ul className="mt-4 space-y-3">
+                      {job.bullets.map((b) => (
+                        <li
+                          key={b}
+                          className="flex gap-3 text-[0.95rem] leading-relaxed text-fg/85"
+                        >
+                          <span
+                            className="mt-[0.7em] h-px w-3 shrink-0 bg-signal/70"
+                            aria-hidden
+                          />
+                          <span>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+
+                  {/* Stack chips */}
+                  <div className="mt-5 flex flex-wrap gap-1.5">
+                    {job.stack.map((s) => (
+                      <Chip key={s}>{s}</Chip>
+                    ))}
+                  </div>
                 </div>
               </li>
             ))}

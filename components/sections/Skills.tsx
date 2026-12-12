@@ -1,5 +1,5 @@
 import { skills } from "@/content/profile";
-import { SectionHeading, delay } from "@/components/ui/primitives";
+import { Chip, SectionHeading, delay } from "@/components/ui/primitives";
 
 export default function Skills() {
   return (
@@ -16,30 +16,26 @@ export default function Skills() {
           }
         />
 
-        <dl className="mt-14 md:ml-[25%] md:pl-2.5">
+        <dl className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {skills.map((g, i) => (
             <div
               key={g.group}
               data-reveal
-              style={delay(i, 50)}
-              className="group relative grid gap-3 border-t border-line py-6 last:border-b sm:grid-cols-[11rem_1fr] sm:gap-8"
+              style={delay(i, 60)}
+              className="skill-card group flex flex-col gap-4 p-5 sm:p-6"
             >
-              {/* Animated left accent bar */}
-              <span
-                aria-hidden
-                className="absolute -left-2.5 top-0 w-px origin-top scale-y-0 bg-signal/60 transition-transform duration-500 ease-out-expo group-hover:scale-y-100"
-                style={{ height: "100%" }}
-              />
-              <dt className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-muted transition-colors duration-300 group-hover:text-signal">
-                <span className="text-faint transition-colors duration-300 group-hover:text-signal/60">{String(i + 1).padStart(2, "0")}</span>
-                {g.group}
+              <dt className="flex items-center gap-2.5">
+                <span
+                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-signal transition-all duration-300 group-hover:shadow-[0_0_6px_2px_rgb(var(--signal)/0.5)]"
+                  aria-hidden
+                />
+                <span className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-muted transition-colors duration-300 group-hover:text-signal">
+                  {g.group}
+                </span>
               </dt>
-              <dd className="flex flex-wrap gap-x-1 gap-y-2">
-                {g.items.map((item, j) => (
-                  <span key={item} className="text-[0.98rem] text-fg/90">
-                    {item}
-                    {j < g.items.length - 1 ? <span className="mx-2 text-faint" aria-hidden>/</span> : null}
-                  </span>
+              <dd className="flex flex-wrap gap-1.5">
+                {g.items.map((item) => (
+                  <Chip key={item}>{item}</Chip>
                 ))}
               </dd>
             </div>

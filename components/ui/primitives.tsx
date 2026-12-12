@@ -29,8 +29,8 @@ export function SectionHeading({
     <header className={cn("grid gap-6 md:grid-cols-12 md:gap-10", className)}>
       <div className="md:col-span-3" data-reveal>
         <p className="eyebrow flex items-center gap-3">
-          <span className="text-signal text-signal-glow">{index}</span>
-          <span className="h-px w-8 bg-line-strong" aria-hidden />
+          <span className="font-mono text-[0.9rem] font-semibold tabular-nums text-signal text-signal-glow">{index}</span>
+          <span className="h-px w-8 bg-gradient-to-r from-signal/50 to-transparent" aria-hidden />
           {eyebrow}
         </p>
       </div>
@@ -52,7 +52,7 @@ export function Chip({ children, className }: { children: ReactNode; className?:
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full border border-line px-2.5 py-1 font-mono text-[0.7rem] leading-none tracking-wide text-muted transition-[border-color,color,box-shadow] duration-300 hover:border-signal/40 hover:text-fg hover:shadow-[0_0_10px_-2px_rgb(var(--signal)/0.25)]",
+        "inline-flex items-center rounded-full border border-line px-2.5 py-1 font-mono text-[0.7rem] leading-none tracking-wide text-muted transition-[border-color,color,background-color,box-shadow] duration-300 hover:border-signal/50 hover:bg-signal/[0.07] hover:text-fg hover:shadow-[0_0_12px_-2px_rgb(var(--signal)/0.3)]",
         className,
       )}
     >
@@ -75,8 +75,8 @@ export function ButtonLink({ variant = "primary", icon, external, className, chi
       className={cn(
         "group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 text-sm font-medium transition-[background-color,border-color,color,transform] duration-300 ease-out-expo active:scale-[0.97]",
         variant === "primary"
-          ? "bg-fg text-ink hover:bg-signal"
-          : "border border-line-strong text-fg hover:border-fg/40 hover:bg-fg/[0.04]",
+          ? "bg-fg text-ink hover:bg-signal hover:shadow-[0_0_20px_-4px_rgb(var(--signal)/0.6)]"
+          : "border border-line-strong text-fg hover:border-signal/40 hover:bg-signal/[0.05] hover:shadow-[0_0_16px_-4px_rgb(var(--signal)/0.2)]",
         className,
       )}
     >
