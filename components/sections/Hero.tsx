@@ -99,8 +99,8 @@ export default function Hero() {
                 See selected work
               </ButtonLink>
               <ButtonLink
-                href={site.resumePdf}
-                external
+                href={site.resumeDownload}
+                download="Ansh_Doshi_Resume.pdf"
                 variant="ghost"
                 icon={<FiArrowUpRight aria-hidden />}
               >

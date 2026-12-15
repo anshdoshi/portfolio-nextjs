@@ -250,9 +250,8 @@ export default function Navbar() {
           </ul>
           <div className="fade-in flex flex-col gap-4" style={{ ["--d" as string]: "280ms" }}>
             <a
-              href={site.resumePdf}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={site.resumeDownload}
+              download="Ansh_Doshi_Resume.pdf"
               className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-fg text-sm font-medium text-ink"
             >
               Download resume <FiArrowUpRight aria-hidden />

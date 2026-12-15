@@ -8,7 +8,8 @@
 
 export const site = {
   url: "https://anshdoshi.vercel.app",
-  resumePdf: "/Ansh_Doshi_Resume.pdf",
+  resumePdf: "/Ansh_Doshi_Resume.pdf",   // view in browser (static)
+  resumeDownload: "/resume",             // force-download via route handler
 };
 
 export const person = {

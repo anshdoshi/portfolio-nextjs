@@ -68,7 +68,7 @@ export default function Contact() {
             Email me
           </ButtonLink>
           <CopyEmail email={person.email} />
-          <ButtonLink href={site.resumePdf} external variant="ghost" icon={<FiArrowUpRight aria-hidden />}>
+          <ButtonLink href={site.resumeDownload} download="Ansh_Doshi_Resume.pdf" variant="ghost" icon={<FiArrowUpRight aria-hidden />}>
             Resume (PDF)
           </ButtonLink>
         </div>
